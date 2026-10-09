@@ -105,17 +105,20 @@ def split_guidelines(content: str) -> list[dict]:
 
 
 GUIDELINE_DESCRIPTIONS = {
-    "ai": "Use when the Rust code involves AI agents, LLM-driven code generation, making APIs easier for AI systems, comprehensive documentation, or strong type systems that help AI avoid mistakes.",
-    "application": "Use when working on application-level error handling with anyhow or eyre, CLI tools, desktop applications, performance optimization using mimalloc allocator, or user-facing features.",
+    "ai": "Use when the Rust code involves AI agents or LLM-driven code generation, making APIs easier for AI systems, avoiding meta design documentation, writing idiomatic Rust-shaped code, keeping a single public path per item, or writing tests that do not merely assert ground truth.",
+    "application": "Use when working on application-level error handling with anyhow or eyre, CLI tools, desktop applications, performance optimization using the mimalloc allocator or target-cpu settings, or user-facing features.",
+    "correctness": "Use when deciding between panics and errors, writing panic messages, handling panic continuation, writing or reviewing unsafe code, ensuring soundness, or preventing undefined behavior.",
     "documentation": "Use when writing public API documentation and doc comments, creating canonical documentation sections (Examples, Errors, Panics, Safety), structuring module-level documentation, or using #[doc(inline)] annotations.",
     "ffi": "Use when loading multiple Rust-based dynamic libraries, creating FFI boundaries, sharing data between different Rust compilation artifacts, or dealing with portable vs non-portable data types across DLL boundaries.",
     "library_guidelines": "Use when creating or modifying Rust libraries, structuring a crate, designing public APIs, or making dependency decisions.",
+    "macros": "Use when writing declarative or procedural macros, deciding whether a macro is warranted, structuring proc macro crates, or exposing macro helper items.",
     "performance": "Use when profiling hot paths, optimizing for throughput and CPU efficiency, managing allocation patterns and memory usage, or implementing yield points in long-running async tasks.",
-    "safety": "Use when writing unsafe code for novel abstractions, performance, or FFI, ensuring soundness, preventing undefined behavior, documenting safety requirements, or reviewing unsafe blocks with Miri.",
+    "project": "Use when setting up or modifying a Cargo workspace, laying out crate folders, declaring workspace dependencies, choosing the Rust edition, or updating the MSRV.",
+    "safety": "Section heading only; the unsafe code and soundness rules (M-UNSAFE, M-UNSAFE-IMPLIES-UB, M-UNSOUND) now live in the correctness guidelines.",
     "universal": "Use in ALL Rust tasks. Defines general best practices, style, naming, organizational conventions, and foundational principles.",
     "building": "Use when creating reusable library crates, managing Cargo features, building native -sys crates for C interop, or ensuring libraries work out-of-the-box on all platforms.",
     "interoperability": "Use when exposing public APIs, managing external dependencies, designing types for Send/Sync compatibility, avoiding leaking third-party types, or creating escape hatches for native handle interop.",
-    "resilience": "Use when avoiding statics and thread-local state, making I/O mockable, preventing glob re-exports, or feature-gating test utilities.",
+    "resilience": "Use when writing unit or integration tests (integration tests go under tests/), feature-gating test utilities, making I/O mockable, avoiding statics and thread-local state, preventing glob re-exports, validating builders in .build(), making newtypes enforce their invariants, or emitting diagnostics via telemetry instead of println.",
     "ux": "Use when designing user-friendly library APIs, managing error types, creating runtime abstractions and trait-based designs, or structuring crate organization.",
 }
 
