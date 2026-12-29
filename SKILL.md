@@ -3,7 +3,7 @@ name: ms-rust
 description: ALWAYS invoke this skill BEFORE writing or modifying ANY Rust code (.rs files) even for simple Hello World programs. Enforces Microsoft-style Rust development discipline and requires consulting the appropriate guideline files before any coding activity. This skill is MANDATORY for all Rust development.
 ---
 
-**Current compliance date: 2026-10-09**
+**Current compliance date: 2026-12-28**
 
 # Rust Development Skill
 <!-- The Pragmatic Rust Guidelines are copyrighted (c) by Microsoft Corporation and licensed under the MIT license. -->
@@ -90,4 +90,4 @@ Use when designing user-friendly library APIs, managing error types, creating ru
 2. Apply the required rules from the relevant guidelines.
 3. Apply the M-CANONICAL-DOCS documentation format (summary sentence < 15 words, then extended docs, Examples, Errors, Panics, Safety, Abort sections as applicable).
 4. Comments must ALWAYS be written in American English, unless the user explicitly requests a different language.
-5. If the file is fully compliant, add the comment `// Rust guideline compliant 2026-10-09` at the top of the file, immediately before the first `use` or item. Place it below any license/copyright header and any module-level `//!` doc comment, separated from the preamble and the code by a blank line. When the file has no preamble, the comment is line 1.
+5. If the file is fully compliant, add the comment `// Rust guideline compliant 2026-12-28` at the top of the file, immediately before the first `use` or item. Place it below any license/copyright header and any module-level `//!` doc comment, separated from the preamble and the code by a blank line. When the file has no preamble, the comment is line 1.

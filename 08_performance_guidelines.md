@@ -169,7 +169,7 @@ Rust's default hasher is reasonably DoS safe on untrusted user input, but this c
 let lookup = HashMap::<UserID, Data>::with_capacity(1024);
 
 // Good, uses faster foldhash for internal keys.
-let lookup = foldhash::HashMap<UserID, Data>::with_capacity(1024);
+let lookup = foldhash::HashMap::<UserID, Data>::with_capacity(1024);
 ```
 
 
@@ -271,7 +271,7 @@ for m in messages {
 }
 
 // Best: If possible, let telemetry users reconstruct what happened offline 
-log(("Processing message batch", messages.batch_id()))
+log(("Processing message batch", messages.batch_id()));
 for m in messages { ... }
 ```
 
@@ -391,7 +391,7 @@ Your future might be executed in a runtime that cannot work around blocking or l
 considered bad design and cause runtime overhead. If your complex task performs I/O regularly it will simply utilize these await points to preempt itself:
 
 ```rust, ignore
-async fn process_items(items: &[items]) {
+async fn process_items(items: &[Item]) {
     // Keep processing items, the runtime will preempt you automatically.
     for i in items {
         read_item(i).await;
@@ -403,7 +403,7 @@ If your task performs long-running CPU operations without intermixed I/O, it sho
 
 ```rust, ignore
 async fn process_items(zip_file: File) {
-    let items = zip_file.read().async;
+    let items = zip_file.read().await;
     for i in items {
         decompress(i);
         yield_now().await;

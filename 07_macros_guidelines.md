@@ -185,7 +185,7 @@ struct UserType;
 struct UserType;
 struct ExtraType; 
 impl UserType {
-    fn foo() -> ExtraType { ... };
+    fn foo() -> ExtraType { ... }
 }
 ```
 
