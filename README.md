@@ -30,7 +30,7 @@ The generated guideline files are committed, so the skill works immediately afte
 
 ## How it works
 
-`generate.py` downloads the [combined guidelines file](https://microsoft.github.io/rust-guidelines/agents/all.txt) from Microsoft, splits it into 12 topic-specific markdown files, and renders `SKILL.md` from a Jinja2 template.
+`generate.py` downloads the [combined guidelines file](https://microsoft.github.io/rust-guidelines/agents/all.txt) from Microsoft, splits it into topic-specific markdown files, and renders `SKILL.md` from a Jinja2 template.
 
 The compliance date in `SKILL.md` only updates when the guidelines content actually changes (tracked via `all.txt.sha256`).
 
@@ -38,18 +38,21 @@ The compliance date in `SKILL.md` only updates when the guidelines content actua
 
 | File | Topic |
 |------|-------|
-| `01_ai_guidelines.md` | AI agents and LLM-driven code generation |
-| `02_application_guidelines.md` | Application-level error handling, CLI tools |
-| `03_documentation.md` | Public API docs, canonical doc format |
-| `04_ffi_guidelines.md` | FFI boundaries, DLL interop |
-| `05_library_guidelines.md` | Library crate structure and API design |
-| `06_performance_guidelines.md` | Profiling, allocation, async yield points |
-| `07_safety_guidelines.md` | Unsafe code, soundness, Miri |
-| `08_universal_guidelines.md` | General best practices (always loaded) |
-| `09_libraries_building_guidelines.md` | Reusable crates, Cargo features, -sys crates |
-| `10_libraries_interoperability_guidelines.md` | Public APIs, Send/Sync, escape hatches |
-| `11_libraries_resilience_guidelines.md` | Avoiding statics, mockable I/O |
-| `12_libraries_ux_guidelines.md` | User-friendly APIs, error types |
+| `01_ai_guidelines.md` | AI-friendly design, idiomatic Rust, single item paths, meaningful tests |
+| `02_application_guidelines.md` | Application-level error handling, mimalloc, target-cpu |
+| `03_correctness_guidelines.md` | Panics vs. errors, unsafe code, soundness |
+| `04_documentation.md` | Public API docs, canonical doc format |
+| `05_ffi_guidelines.md` | FFI boundaries, DLL interop |
+| `06_library_guidelines.md` | Library crate structure and API design (section heading) |
+| `07_macros_guidelines.md` | Macros by example, proc macro crates |
+| `08_performance_guidelines.md` | Profiling, allocation, async yield points |
+| `09_project_guidelines.md` | Cargo workspaces, crate layout, edition, MSRV |
+| `10_safety.md` | Safety (section heading; rules live in correctness) |
+| `11_universal_guidelines.md` | General best practices (always loaded) |
+| `12_libraries_building_guidelines.md` | Reusable crates, Cargo features, -sys crates |
+| `13_libraries_interoperability_guidelines.md` | Public APIs, Send/Sync, escape hatches |
+| `14_libraries_resilience_guidelines.md` | Integration tests, test utilities, mockable I/O, avoiding statics, builders, newtypes |
+| `15_libraries_ux_guidelines.md` | User-friendly APIs, error types |
 
 ## Credits
 
